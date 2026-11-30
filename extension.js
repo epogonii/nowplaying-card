@@ -4047,8 +4047,26 @@ class NowPlayingIndicator extends QuickSettings.SystemIndicator {
             if (open)
                 this._model.stack.onMenuOpened();
         }, this);
+        // Tiles of extensions that start after this one land below the card.
+        quickSettings.menu._grid.connectObject(CHILD_ADDED,
+            () => this._keepCardLast(), this);
 
         this._syncVisibility();
+    }
+
+    // Back above the background apps, where addExternalIndicator() puts it.
+    _keepCardLast() {
+        const grid = this._quickSettings.menu._grid;
+        const card = this._model.stack;
+        if (card.get_parent() !== grid)
+            return;
+
+        const backgroundApps =
+            this._quickSettings._backgroundApps?.quickSettingsItems.at(-1);
+        if (backgroundApps?.get_parent() === grid)
+            grid.set_child_below_sibling(card, backgroundApps);
+        else
+            grid.set_child_above_sibling(card, null);
     }
 
     _syncVisibility() {
@@ -4058,6 +4076,7 @@ class NowPlayingIndicator extends QuickSettings.SystemIndicator {
 
     destroy() {
         this._quickSettings?.menu.disconnectObject(this);
+        this._quickSettings?.menu._grid.disconnectObject(this);
         this._quickSettings = null;
         // The card is the one quick settings item and the model owns it,
         // so the list is dropped here and the model takes the actor down.
