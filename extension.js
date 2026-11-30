@@ -1341,7 +1341,6 @@ class ScrollingLabel extends St.Widget {
         super._init({
             style_class: 'np-scroll',
             layout_manager: new Clutter.BinLayout(),
-            clip_to_allocation: true,
             x_expand: true,
         });
 
@@ -1349,6 +1348,11 @@ class ScrollingLabel extends St.Widget {
         this._label.clutter_text.single_line_mode = true;
         this._label.clutter_text.ellipsize = Pango.EllipsizeMode.END;
         this.add_child(this._label);
+
+        // An empty line in the label's own font sets the height: text in a
+        // taller fallback font (CJK, Thai, Arabic) would resize the card.
+        this._sample = new St.Label({style_class: styleClass});
+        this.add_child(this._sample);
 
         this._scroll = true;
         this._maxWidth = 0;
@@ -1434,6 +1438,10 @@ class ScrollingLabel extends St.Widget {
         return [min, min];
     }
 
+    vfunc_get_preferred_height(forWidth) {
+        return this._sample.get_preferred_height(forWidth);
+    }
+
     vfunc_allocate(box) {
         const width = box.get_width();
         const height = box.get_height();
@@ -1444,12 +1452,23 @@ class ScrollingLabel extends St.Widget {
         const overflow = this._scroll && St.Settings.get().enable_animations
             ? Math.max(0, Math.ceil(natural - width)) : 0;
 
+        // Taller text sits centred on the line, and only the sides are cut.
+        const [, labelHeight] = this._label.get_preferred_height(-1);
+        const y1 = Math.floor((height - labelHeight) / 2);
+
         this.set_allocation(box);
-        this._label.allocate(new Clutter.ActorBox({
+        this.set_clip(0, Math.min(0, y1), width, Math.max(height, labelHeight));
+        this._sample.allocate(new Clutter.ActorBox({
             x1: 0,
             y1: 0,
-            x2: width + overflow,
+            x2: width,
             y2: height,
+        }));
+        this._label.allocate(new Clutter.ActorBox({
+            x1: 0,
+            y1,
+            x2: width + overflow,
+            y2: y1 + labelHeight,
         }));
 
         if (overflow !== this._overflow) {
