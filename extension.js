@@ -1363,6 +1363,7 @@ class ScrollingLabel extends St.Widget {
         this._frameId = 0;
         this._away = 0;
         this._walkText = null;
+        this._rtl = false;
 
         this.connect('notify::mapped', () => this._restart());
         this.connect('destroy', () => {
@@ -1452,6 +1453,12 @@ class ScrollingLabel extends St.Widget {
         const overflow = this._scroll && St.Settings.get().enable_animations
             ? Math.max(0, Math.ceil(natural - width)) : 0;
 
+        // Right-to-left text starts at the right end, so that end is the one
+        // in view and the text walks the other way.
+        this._rtl = overflow > 0 &&
+            this._label.clutter_text.get_layout().get_line_readonly(0)
+                .get_resolved_direction() === Pango.Direction.RTL;
+
         // Taller text sits centred on the line, and only the sides are cut.
         const [, labelHeight] = this._label.get_preferred_height(-1);
         const y1 = Math.floor((height - labelHeight) / 2);
@@ -1465,9 +1472,9 @@ class ScrollingLabel extends St.Widget {
             y2: height,
         }));
         this._label.allocate(new Clutter.ActorBox({
-            x1: 0,
+            x1: this._rtl ? -overflow : 0,
             y1,
-            x2: width + overflow,
+            x2: this._rtl ? width : width + overflow,
             y2: y1 + labelHeight,
         }));
 
@@ -1556,7 +1563,8 @@ class ScrollingLabel extends St.Widget {
             out = (1 - left) * (1 - left);
         }
 
-        this._label.translation_x = -Math.round(this._overflow * out);
+        const shift = Math.round(this._overflow * out);
+        this._label.translation_x = this._rtl ? shift : -shift;
     }
 
     _stopWalk() {
