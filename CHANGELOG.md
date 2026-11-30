@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.19
+
+- In Quick Settings the card could land between the tiles of other
+  extensions: tiles of an extension that started after it went below the
+  card, and that order is not the same every time (#19). The card now stays
+  at the bottom.
+- On a track in Japanese, Thai, Arabic or another script that falls back to
+  a taller font, the card and its cover grew taller, so they jumped in size
+  from one track to the next (#20). The lines now keep one height, and the
+  card one size.
+
 ## 1.0.18
 
 - While the spectrum listened, the sound output could not go to sleep. With
