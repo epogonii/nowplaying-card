@@ -798,7 +798,7 @@ export default class NowPlayingPreferences extends ExtensionPreferences {
         const value = new GObject.Value();
         value.init(GObject.TYPE_STRING);
         value.set_string(text);
-        Gdk.Display.get_default()?.get_clipboard().set_value(value);
+        Gdk.Display.get_default()?.get_clipboard().set(value);
     }
 
     // ComboRow works on indices, the schema stores enum nicks.
