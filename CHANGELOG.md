@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.20
+
+- The preferences and the panel menu now come in Simplified Chinese (#22),
+  with the wording checked by Zhou Yuqin. Other languages can be added the
+  same way: see Translations in the README.
+- A title in Hebrew, Arabic or another right-to-left script that is too long
+  for its space showed its end first and scrolled the wrong way. It now
+  starts at its right end and scrolls the other way.
+- The copy button next to a wallet address on the About page did nothing. It
+  now copies the address.
+
 ## 1.0.19
 
 - In Quick Settings the card could land between the tiles of other
