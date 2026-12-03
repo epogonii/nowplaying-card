@@ -1,0 +1,644 @@
+# Russian translation of Now Playing Card.
+# This file is distributed under the same license as the Now Playing Card package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Now Playing Card\n"
+"Report-Msgid-Bugs-To: https://github.com/epogonii/nowplaying-card/issues\n"
+"POT-Creation-Date: 2026-11-30 10:33+0200\n"
+"PO-Revision-Date: 2026-12-03 14:27+0200\n"
+"Last-Translator: \n"
+"Language-Team: Russian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: extension.js
+msgid "Nothing playing"
+msgstr "Ничего не играет"
+
+#: extension.js
+msgid "Now Playing"
+msgstr "Сейчас играет"
+
+#: extension.js prefs.js
+msgid "Always Show in Top Bar"
+msgstr "Всегда на панели"
+
+#: extension.js prefs.js
+msgid "Show When Active"
+msgstr "Когда есть плеер"
+
+#: extension.js prefs.js
+msgid "Don't Show in Top Bar"
+msgstr "Не показывать"
+
+#: extension.js
+msgid "Settings"
+msgstr "Настройки"
+
+#: prefs.js
+msgid "Card"
+msgstr "Карточка"
+
+#: prefs.js
+msgid "Panel"
+msgstr "Панель"
+
+#: prefs.js
+msgid "Players"
+msgstr "Плееры"
+
+#: prefs.js
+msgid "About"
+msgstr "Сведения"
+
+#: prefs.js
+msgid "Placement"
+msgstr "Расположение"
+
+#: prefs.js
+msgid "Location"
+msgstr "Место"
+
+#: prefs.js
+msgid "Own panel button, or embedded in Quick Settings"
+msgstr "Своя кнопка на панели или внутри быстрых настроек"
+
+#: prefs.js
+msgid "Panel button"
+msgstr "Кнопка на панели"
+
+#: prefs.js
+msgid "Quick Settings"
+msgstr "Быстрые настройки"
+
+#: prefs.js
+msgid "Panel area"
+msgstr "Область панели"
+
+#: prefs.js
+msgid "Left"
+msgstr "Слева"
+
+#: prefs.js
+msgid "Center"
+msgstr "По центру"
+
+#: prefs.js
+msgid "Right"
+msgstr "Справа"
+
+#: prefs.js
+msgid "Position"
+msgstr "Позиция"
+
+#: prefs.js
+msgid "Order within the panel area"
+msgstr "Порядок внутри области панели"
+
+#: prefs.js
+msgid "Only used by the own-button mode."
+msgstr "Только для режима своей кнопки."
+
+#: prefs.js
+msgid "Track in the panel"
+msgstr "Трек на панели"
+
+#: prefs.js
+msgid "Text shown next to the icon"
+msgstr "Текст рядом со значком"
+
+#: prefs.js
+msgid "Nothing"
+msgstr "Ничего"
+
+#: prefs.js
+msgid "Title"
+msgstr "Название"
+
+#: prefs.js
+msgid "Artist and title"
+msgstr "Исполнитель и название"
+
+#: prefs.js
+msgid "Text width"
+msgstr "Ширина текста"
+
+#: prefs.js
+msgid "Longest the text may get, in pixels"
+msgstr "Наибольшая длина текста, в пикселях"
+
+#: prefs.js
+msgid "Fixed text width"
+msgstr "Постоянная ширина текста"
+
+#: prefs.js
+msgid "Keep the full width, so nothing moves between tracks"
+msgstr "Держать полную ширину, чтобы ничего не сдвигалось при смене трека"
+
+#: prefs.js
+msgid "Icon in the panel"
+msgstr "Значок на панели"
+
+#: prefs.js
+msgid "The equalizer next to the text, or the text alone"
+msgstr "Эквалайзер рядом с текстом или только текст"
+
+#: prefs.js
+msgid "Player icon"
+msgstr "Значок плеера"
+
+#: prefs.js
+msgid "The app that is playing, next to the equalizer or in its place"
+msgstr "Приложение, которое играет, рядом с эквалайзером или вместо него"
+
+#: prefs.js
+msgid "Scrolling over the button"
+msgstr "Прокрутка над кнопкой"
+
+#: prefs.js
+msgid "Switch tracks"
+msgstr "Переключать треки"
+
+#: prefs.js
+msgid "Change volume"
+msgstr "Менять громкость"
+
+#: prefs.js
+msgid "Reverse direction"
+msgstr "Обратное направление"
+
+#: prefs.js
+msgid "Scroll down for the next track"
+msgstr "Прокрутка вниз — следующий трек"
+
+#: prefs.js
+msgid "Volume step"
+msgstr "Шаг громкости"
+
+#: prefs.js
+msgid "Percent per notch of the wheel"
+msgstr "Процентов на один щелчок колёсика"
+
+#: prefs.js
+msgid "Controls in the panel"
+msgstr "Кнопки управления на панели"
+
+#: prefs.js
+msgid "Transport buttons next to the icon"
+msgstr "Кнопки воспроизведения рядом со значком"
+
+#: prefs.js
+msgid "Controls shown"
+msgstr "Какие кнопки показывать"
+
+#: prefs.js
+msgid "Previous, play and next"
+msgstr "Назад, пуск и вперёд"
+
+#: prefs.js
+msgid "Play and pause only"
+msgstr "Только пуск и пауза"
+
+#: prefs.js
+msgid "Middle click"
+msgstr "Средняя кнопка мыши"
+
+#: prefs.js
+msgid "Play or pause"
+msgstr "Пуск или пауза"
+
+#: prefs.js
+msgid "Next track"
+msgstr "Следующий трек"
+
+#: prefs.js
+msgid "Right click"
+msgstr "Правая кнопка мыши"
+
+#: prefs.js
+msgid "Menu"
+msgstr "Меню"
+
+#: prefs.js
+msgid "Card size"
+msgstr "Размер карточки"
+
+#: prefs.js
+msgid "With several players one card is open and the rest are rows"
+msgstr ""
+"Если плееров несколько, одна карточка открыта, остальные свёрнуты в строки"
+
+#: prefs.js
+msgid "Accordion"
+msgstr "Аккордеон"
+
+#: prefs.js
+msgid "Always full"
+msgstr "Всегда полная"
+
+#: prefs.js
+msgid "Always compact"
+msgstr "Всегда строкой"
+
+#: prefs.js
+msgid "Cards at once"
+msgstr "Карточек одновременно"
+
+#: prefs.js
+msgid "Extra players wait their turn; what is playing always gets a card"
+msgstr ""
+"Остальные плееры ждут своей очереди; тот, что играет, всегда получает "
+"карточку"
+
+#: prefs.js
+msgid "Playing player first"
+msgstr "Играющий плеер первым"
+
+#: prefs.js
+msgid "Keep the card that is playing at the top of the stack"
+msgstr "Держать карточку, которая играет, вверху списка"
+
+#: prefs.js
+msgid "Cover size"
+msgstr "Размер обложки"
+
+#: prefs.js
+msgid "Medium is as tall as the text beside it"
+msgstr "Средняя — по высоте текста рядом с ней"
+
+#: prefs.js
+msgid "Small"
+msgstr "Маленькая"
+
+#: prefs.js
+msgid "Medium"
+msgstr "Средняя"
+
+#: prefs.js
+msgid "Large"
+msgstr "Большая"
+
+#: prefs.js
+msgid "Album art"
+msgstr "Обложка альбома"
+
+#: prefs.js
+msgid "Off, the player's icon stands in for the picture"
+msgstr "Если выключено, вместо картинки — значок плеера"
+
+#: prefs.js
+msgid "Show the progress bar"
+msgstr "Показывать полосу прогресса"
+
+#: prefs.js
+msgid "Position and length of the track"
+msgstr "Позиция и длительность трека"
+
+#: prefs.js
+msgid "Show the volume slider"
+msgstr "Показывать ползунок громкости"
+
+#: prefs.js
+msgid "Only for players that carry a volume of their own"
+msgstr "Только для плееров со своей громкостью"
+
+#: prefs.js
+msgid "Show shuffle and repeat"
+msgstr "Показывать перемешивание и повтор"
+
+#: prefs.js
+msgid "Only for players that support them"
+msgstr "Только для плееров, которые их поддерживают"
+
+#: prefs.js
+msgid "Scroll long text"
+msgstr "Прокручивать длинный текст"
+
+#: prefs.js
+msgid "Move a title sideways instead of cutting it off"
+msgstr "Сдвигать название вбок, а не обрезать его"
+
+#: prefs.js
+msgid "Icon"
+msgstr "Значок"
+
+#: prefs.js
+msgid "The equalizer, both in the top bar and on the card."
+msgstr "Эквалайзер — и на верхней панели, и на карточке."
+
+#: prefs.js
+msgid "Icon style"
+msgstr "Стиль значка"
+
+#: prefs.js
+msgid "Shape of the equalizer bars"
+msgstr "Форма полосок эквалайзера"
+
+#: prefs.js
+msgid "Square ends"
+msgstr "Прямые концы"
+
+#: prefs.js
+msgid "Rounded ends"
+msgstr "Скруглённые концы"
+
+#: prefs.js
+msgid "Cycling colours"
+msgstr "Переливающиеся цвета"
+
+#: prefs.js
+msgid "Accent colour"
+msgstr "Акцентный цвет"
+
+#: prefs.js
+msgid "Bars in the system accent colour, GNOME 47 or later"
+msgstr "Полоски в системном акцентном цвете, GNOME 47 и новее"
+
+#: prefs.js
+msgid "Animate the icon"
+msgstr "Анимировать значок"
+
+#: prefs.js
+msgid "Move the equalizer bars during playback"
+msgstr "Двигать полоски эквалайзера во время воспроизведения"
+
+#: prefs.js
+msgid "Frames a second"
+msgstr "Кадров в секунду"
+
+#: prefs.js
+msgid "Fewer cost the shell less"
+msgstr "Чем меньше, тем легче оболочке"
+
+#: prefs.js
+msgid "Spectrum analyzer"
+msgstr "Анализатор спектра"
+
+#: prefs.js
+msgid ""
+"Columns in the top bar that follow what is playing; the bars on the card "
+"follow it too. The sound is measured on this computer and kept nowhere. "
+"Without GStreamer's PulseAudio plugin the equalizer only pretends, and "
+"before GNOME 50.2 the microphone indicator shows while it listens."
+msgstr ""
+"Столбцы на верхней панели следуют за тем, что играет; полоски на карточке "
+"тоже. Звук измеряется на этом компьютере и нигде не сохраняется. Без плагина "
+"PulseAudio для GStreamer эквалайзер только изображает работу, а до GNOME "
+"50.2, пока он слушает, виден индикатор микрофона."
+
+#: prefs.js
+msgid "Show the spectrum"
+msgstr "Показывать спектр"
+
+#: prefs.js
+msgid "In place of the bars in the top bar"
+msgstr "Вместо полосок на верхней панели"
+
+#: prefs.js
+msgid "Follow all sound"
+msgstr "Следить за всем звуком"
+
+#: prefs.js
+msgid "Calls and games too, even with nothing playing"
+msgstr "Звонки и игры тоже, даже когда ничего не играет"
+
+#: prefs.js
+msgid "Shape"
+msgstr "Форма"
+
+#: prefs.js
+msgid "Segments"
+msgstr "Сегменты"
+
+#: prefs.js
+msgid "Solid"
+msgstr "Сплошные"
+
+#: prefs.js
+msgid "Mirrored"
+msgstr "Зеркальные"
+
+#: prefs.js
+msgid "Waves"
+msgstr "Волны"
+
+#: prefs.js
+msgid "Ribbon"
+msgstr "Лента"
+
+#: prefs.js
+msgid "For solid and mirrored columns"
+msgstr "Для сплошных и зеркальных столбцов"
+
+#: prefs.js
+msgid "Colours"
+msgstr "Цвета"
+
+#: prefs.js
+msgid "Theme colour"
+msgstr "Цвет темы"
+
+#: prefs.js
+msgid "Red at the top"
+msgstr "Красный сверху"
+
+#: prefs.js
+msgid "Green to red"
+msgstr "От зелёного к красному"
+
+#: prefs.js
+msgid "Rainbow"
+msgstr "Радуга"
+
+#: prefs.js
+msgid "Columns"
+msgstr "Столбцы"
+
+#: prefs.js
+msgid "More columns make the icon wider"
+msgstr "Чем больше столбцов, тем шире значок"
+
+#: prefs.js
+msgid "Range"
+msgstr "Диапазон"
+
+#: prefs.js
+msgid ""
+"Decibels under the loudest note that still show; fewer make the spectrum "
+"lower and livelier"
+msgstr ""
+"На сколько децибел ниже самой громкой ноты звук ещё виден; чем меньше, тем "
+"ниже и живее спектр"
+
+#: prefs.js
+msgid "Peak markers"
+msgstr "Метки пиков"
+
+#: prefs.js
+msgid "Hold the top of each column for a moment"
+msgstr "Ненадолго задерживать верх каждого столбца"
+
+#: prefs.js
+msgid "Track next to the spectrum"
+msgstr "Трек рядом со спектром"
+
+#: prefs.js
+msgid "Same as the panel"
+msgstr "Как на панели"
+
+#: prefs.js
+msgid "Visibility"
+msgstr "Видимость"
+
+#: prefs.js
+msgid "Built-in controls"
+msgstr "Встроенные элементы управления"
+
+#: prefs.js
+msgid "Hide the built-in media controls"
+msgstr "Скрыть встроенные элементы управления медиа"
+
+#: prefs.js
+msgid "Keep GNOME's own player out of the notification list"
+msgstr "Убрать плеер самого GNOME из списка уведомлений"
+
+#: prefs.js
+msgid "Ignored players"
+msgstr "Игнорируемые плееры"
+
+#: prefs.js
+msgid ""
+"These get no card. A name is matched against the app id, the bus name and "
+"the name the player reports."
+msgstr ""
+"Для них карточки нет. Имя сравнивается с id приложения, именем на шине и "
+"именем, которое сообщает плеер."
+
+#: prefs.js
+msgid "Add a player"
+msgstr "Добавить плеер"
+
+#: prefs.js
+msgid "Whatever is playing, from the top bar"
+msgstr "Всё, что играет, — прямо с верхней панели"
+
+#: prefs.js
+msgid "Project page"
+msgstr "Страница проекта"
+
+#: prefs.js
+msgid "Report a problem"
+msgstr "Сообщить о проблеме"
+
+#: prefs.js
+msgid "Request a feature"
+msgstr "Предложить функцию"
+
+#: prefs.js
+msgid ""
+"Something it does wrong, or something it does not do yet - either one "
+"belongs in an issue."
+msgstr ""
+"Что-то работает не так или чего-то пока нет — и то и другое стоит описать в "
+"issue."
+
+#: prefs.js
+msgid "Support"
+msgstr "Поддержка"
+
+#: prefs.js
+msgid "The extension is free and stays free. If it earned a coffee ☕"
+msgstr ""
+"Расширение бесплатное и останется бесплатным. Если оно заслужило кофе ☕"
+
+#: prefs.js
+msgid "GitHub Sponsors"
+msgstr "GitHub Sponsors"
+
+#: prefs.js
+msgid "Monthly or one time"
+msgstr "Ежемесячно или разово"
+
+#: prefs.js
+msgid "PayPal"
+msgstr "PayPal"
+
+#: prefs.js
+msgid "Cryptocurrency"
+msgstr "Криптовалюта"
+
+#: prefs.js
+msgid "Address"
+msgstr "Адрес"
+
+#: prefs.js
+msgid "Copy the address"
+msgstr "Скопировать адрес"
+
+#: prefs.js
+#, javascript-format
+msgid "The %s address as a QR code"
+msgstr "Адрес %s в виде QR-кода"
+
+#: prefs.js
+#, javascript-format
+msgid "%s address copied"
+msgstr "Адрес %s скопирован"
+
+#: prefs.js
+msgid "Reset all settings"
+msgstr "Сбросить все настройки"
+
+#: prefs.js
+msgid "Card, Panel and Players back to their defaults"
+msgstr "Карточка, Панель и Плееры вернутся к значениям по умолчанию"
+
+#: prefs.js
+msgid "Reset…"
+msgstr "Сбросить…"
+
+#: prefs.js
+msgid "Reset all settings?"
+msgstr "Сбросить все настройки?"
+
+#: prefs.js
+msgid ""
+"Every option goes back to its default, and ignored players get their cards "
+"again."
+msgstr ""
+"Все параметры вернутся к значениям по умолчанию, а игнорируемые плееры снова "
+"получат карточки."
+
+#: prefs.js
+msgid "Cancel"
+msgstr "Отмена"
+
+#: prefs.js
+msgid "Reset"
+msgstr "Сбросить"
+
+#: prefs.js
+msgid "All settings are back to their defaults"
+msgstr "Все настройки сброшены к значениям по умолчанию"
+
+#: prefs.js
+msgid "Every player gets a card"
+msgstr "Карточку получает каждый плеер"
+
+#: prefs.js
+msgid "Show this player again"
+msgstr "Снова показывать этот плеер"
+
+#: prefs.js
+msgid "Search apps, or type a name"
+msgstr "Найдите приложение или введите имя"
+
+#: prefs.js
+#, javascript-format
+msgid "Use “%s”"
+msgstr "Использовать «%s»"
