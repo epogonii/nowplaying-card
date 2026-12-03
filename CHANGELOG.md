@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.21
+
+- On GNOME 45 and 46 the change in 1.0.20 that starts right-to-left titles
+  at their right end threw an error the first time a title was too long for
+  its space, and that title was then laid out late. It now works there as on
+  newer versions.
+
 ## 1.0.20
 
 - The preferences and the panel menu now come in Simplified Chinese (#22),
