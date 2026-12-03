@@ -157,7 +157,7 @@ gnome-extensions enable nowplaying@epogonii.github.io
 gnome-extensions pack --force --schema=schemas/org.gnome.shell.extensions.nowplaying.gschema.xml \
     --extra-source=spectrum.js --extra-source=stylesheet.css \
     --extra-source=stylesheet-light.css --extra-source=stylesheet-dark.css \
-    --extra-source=LICENSE --extra-source=icons
+    --extra-source=LICENSE --extra-source=icons --podir=po
 gnome-extensions install --force nowplaying@epogonii.github.io.shell-extension.zip
 gnome-extensions enable nowplaying@epogonii.github.io
 ```
@@ -260,6 +260,15 @@ Include, please:
 - The player, and how it is installed (native, Flatpak, Snap)
 - `journalctl --user -b 0 -o cat /usr/bin/gnome-shell | grep nowplaying`
 - A screenshot where it makes sense
+
+---
+
+## Translations
+
+The strings to translate are in `po/nowplaying.pot`. Copy it to
+`po/<language>.po`, for example `po/de.po`, translate it, and open a pull
+request. After a string changes in the code, `tools/update-po.sh` brings the
+template and every translation up to date.
 
 ---
 

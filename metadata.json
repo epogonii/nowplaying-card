@@ -17,5 +17,6 @@
     "github": "epogonii",
     "paypal": "pogonii"
   },
-  "settings-schema": "org.gnome.shell.extensions.nowplaying"
+  "settings-schema": "org.gnome.shell.extensions.nowplaying",
+  "gettext-domain": "nowplaying@epogonii.github.io"
 }

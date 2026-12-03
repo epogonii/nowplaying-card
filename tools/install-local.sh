@@ -6,6 +6,7 @@
 # restarted. Overwriting those bytes in place corrupts that view, and a lookup
 # that then fails aborts the whole session.
 set -euo pipefail
+shopt -s nullglob
 
 uuid=nowplaying@epogonii.github.io
 src=$(cd "$(dirname "$0")/.." && pwd)
@@ -33,6 +34,14 @@ install_file "$src/schemas/org.gnome.shell.extensions.nowplaying.gschema.xml" \
 # The QR codes the About page shows, drawn by tools/gen-qr.sh.
 for f in "$src"/icons/qr/*.svg; do
     install_file "$f" "$dst/icons/qr/$(basename "$f")"
+done
+
+# The translations, compiled from po/.
+"$src/tools/gen-locale.sh"
+for f in "$src"/locale/*/LC_MESSAGES/*.mo; do
+    to=$dst/${f#"$src/"}
+    mkdir -p "$(dirname "$to")"
+    install_file "$f" "$to"
 done
 
 glib-compile-schemas --targetdir "$src/schemas" "$src/schemas"

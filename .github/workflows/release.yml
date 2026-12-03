@@ -18,10 +18,10 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - name: Install glib-compile-schemas
+      - name: Install glib-compile-schemas and msgfmt
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends libglib2.0-bin
+          sudo apt-get install -y --no-install-recommends libglib2.0-bin gettext
 
       - name: The tag and metadata.json must agree
         run: |
@@ -38,12 +38,14 @@ jobs:
       - name: Build the zip
         run: |
           python3 tools/gen-stylesheets.py
+          tools/gen-locale.sh
           zip -r "$ZIP" \
             metadata.json extension.js prefs.js spectrum.js stylesheet.css \
             stylesheet-light.css stylesheet-dark.css LICENSE \
             icons/qr/bitcoin.svg icons/qr/ethereum.svg \
             icons/qr/solana.svg \
-            schemas/org.gnome.shell.extensions.nowplaying.gschema.xml
+            schemas/org.gnome.shell.extensions.nowplaying.gschema.xml \
+            locale
 
       # The changelog section for this version becomes the release notes; if
       # there is none, let GitHub write them from the commits. A tag that gets

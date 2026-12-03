@@ -1,0 +1,629 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the Now Playing Card package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Now Playing Card\n"
+"Report-Msgid-Bugs-To: https://github.com/epogonii/nowplaying-card/issues\n"
+"POT-Creation-Date: 2026-11-30 10:33+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: extension.js
+msgid "Nothing playing"
+msgstr ""
+
+#: extension.js
+msgid "Now Playing"
+msgstr ""
+
+#: extension.js prefs.js
+msgid "Always Show in Top Bar"
+msgstr ""
+
+#: extension.js prefs.js
+msgid "Show When Active"
+msgstr ""
+
+#: extension.js prefs.js
+msgid "Don't Show in Top Bar"
+msgstr ""
+
+#: extension.js
+msgid "Settings"
+msgstr ""
+
+#: prefs.js
+msgid "Card"
+msgstr ""
+
+#: prefs.js
+msgid "Panel"
+msgstr ""
+
+#: prefs.js
+msgid "Players"
+msgstr ""
+
+#: prefs.js
+msgid "About"
+msgstr ""
+
+#: prefs.js
+msgid "Placement"
+msgstr ""
+
+#: prefs.js
+msgid "Location"
+msgstr ""
+
+#: prefs.js
+msgid "Own panel button, or embedded in Quick Settings"
+msgstr ""
+
+#: prefs.js
+msgid "Panel button"
+msgstr ""
+
+#: prefs.js
+msgid "Quick Settings"
+msgstr ""
+
+#: prefs.js
+msgid "Panel area"
+msgstr ""
+
+#: prefs.js
+msgid "Left"
+msgstr ""
+
+#: prefs.js
+msgid "Center"
+msgstr ""
+
+#: prefs.js
+msgid "Right"
+msgstr ""
+
+#: prefs.js
+msgid "Position"
+msgstr ""
+
+#: prefs.js
+msgid "Order within the panel area"
+msgstr ""
+
+#: prefs.js
+msgid "Only used by the own-button mode."
+msgstr ""
+
+#: prefs.js
+msgid "Track in the panel"
+msgstr ""
+
+#: prefs.js
+msgid "Text shown next to the icon"
+msgstr ""
+
+#: prefs.js
+msgid "Nothing"
+msgstr ""
+
+#: prefs.js
+msgid "Title"
+msgstr ""
+
+#: prefs.js
+msgid "Artist and title"
+msgstr ""
+
+#: prefs.js
+msgid "Text width"
+msgstr ""
+
+#: prefs.js
+msgid "Longest the text may get, in pixels"
+msgstr ""
+
+#: prefs.js
+msgid "Fixed text width"
+msgstr ""
+
+#: prefs.js
+msgid "Keep the full width, so nothing moves between tracks"
+msgstr ""
+
+#: prefs.js
+msgid "Icon in the panel"
+msgstr ""
+
+#: prefs.js
+msgid "The equalizer next to the text, or the text alone"
+msgstr ""
+
+#: prefs.js
+msgid "Player icon"
+msgstr ""
+
+#: prefs.js
+msgid "The app that is playing, next to the equalizer or in its place"
+msgstr ""
+
+#: prefs.js
+msgid "Scrolling over the button"
+msgstr ""
+
+#: prefs.js
+msgid "Switch tracks"
+msgstr ""
+
+#: prefs.js
+msgid "Change volume"
+msgstr ""
+
+#: prefs.js
+msgid "Reverse direction"
+msgstr ""
+
+#: prefs.js
+msgid "Scroll down for the next track"
+msgstr ""
+
+#: prefs.js
+msgid "Volume step"
+msgstr ""
+
+#: prefs.js
+msgid "Percent per notch of the wheel"
+msgstr ""
+
+#: prefs.js
+msgid "Controls in the panel"
+msgstr ""
+
+#: prefs.js
+msgid "Transport buttons next to the icon"
+msgstr ""
+
+#: prefs.js
+msgid "Controls shown"
+msgstr ""
+
+#: prefs.js
+msgid "Previous, play and next"
+msgstr ""
+
+#: prefs.js
+msgid "Play and pause only"
+msgstr ""
+
+#: prefs.js
+msgid "Middle click"
+msgstr ""
+
+#: prefs.js
+msgid "Play or pause"
+msgstr ""
+
+#: prefs.js
+msgid "Next track"
+msgstr ""
+
+#: prefs.js
+msgid "Right click"
+msgstr ""
+
+#: prefs.js
+msgid "Menu"
+msgstr ""
+
+#: prefs.js
+msgid "Card size"
+msgstr ""
+
+#: prefs.js
+msgid "With several players one card is open and the rest are rows"
+msgstr ""
+
+#: prefs.js
+msgid "Accordion"
+msgstr ""
+
+#: prefs.js
+msgid "Always full"
+msgstr ""
+
+#: prefs.js
+msgid "Always compact"
+msgstr ""
+
+#: prefs.js
+msgid "Cards at once"
+msgstr ""
+
+#: prefs.js
+msgid "Extra players wait their turn; what is playing always gets a card"
+msgstr ""
+
+#: prefs.js
+msgid "Playing player first"
+msgstr ""
+
+#: prefs.js
+msgid "Keep the card that is playing at the top of the stack"
+msgstr ""
+
+#: prefs.js
+msgid "Cover size"
+msgstr ""
+
+#: prefs.js
+msgid "Medium is as tall as the text beside it"
+msgstr ""
+
+#: prefs.js
+msgid "Small"
+msgstr ""
+
+#: prefs.js
+msgid "Medium"
+msgstr ""
+
+#: prefs.js
+msgid "Large"
+msgstr ""
+
+#: prefs.js
+msgid "Album art"
+msgstr ""
+
+#: prefs.js
+msgid "Off, the player's icon stands in for the picture"
+msgstr ""
+
+#: prefs.js
+msgid "Show the progress bar"
+msgstr ""
+
+#: prefs.js
+msgid "Position and length of the track"
+msgstr ""
+
+#: prefs.js
+msgid "Show the volume slider"
+msgstr ""
+
+#: prefs.js
+msgid "Only for players that carry a volume of their own"
+msgstr ""
+
+#: prefs.js
+msgid "Show shuffle and repeat"
+msgstr ""
+
+#: prefs.js
+msgid "Only for players that support them"
+msgstr ""
+
+#: prefs.js
+msgid "Scroll long text"
+msgstr ""
+
+#: prefs.js
+msgid "Move a title sideways instead of cutting it off"
+msgstr ""
+
+#: prefs.js
+msgid "Icon"
+msgstr ""
+
+#: prefs.js
+msgid "The equalizer, both in the top bar and on the card."
+msgstr ""
+
+#: prefs.js
+msgid "Icon style"
+msgstr ""
+
+#: prefs.js
+msgid "Shape of the equalizer bars"
+msgstr ""
+
+#: prefs.js
+msgid "Square ends"
+msgstr ""
+
+#: prefs.js
+msgid "Rounded ends"
+msgstr ""
+
+#: prefs.js
+msgid "Cycling colours"
+msgstr ""
+
+#: prefs.js
+msgid "Accent colour"
+msgstr ""
+
+#: prefs.js
+msgid "Bars in the system accent colour, GNOME 47 or later"
+msgstr ""
+
+#: prefs.js
+msgid "Animate the icon"
+msgstr ""
+
+#: prefs.js
+msgid "Move the equalizer bars during playback"
+msgstr ""
+
+#: prefs.js
+msgid "Frames a second"
+msgstr ""
+
+#: prefs.js
+msgid "Fewer cost the shell less"
+msgstr ""
+
+#: prefs.js
+msgid "Spectrum analyzer"
+msgstr ""
+
+#: prefs.js
+msgid ""
+"Columns in the top bar that follow what is playing; the bars on the card "
+"follow it too. The sound is measured on this computer and kept nowhere. "
+"Without GStreamer's PulseAudio plugin the equalizer only pretends, and "
+"before GNOME 50.2 the microphone indicator shows while it listens."
+msgstr ""
+
+#: prefs.js
+msgid "Show the spectrum"
+msgstr ""
+
+#: prefs.js
+msgid "In place of the bars in the top bar"
+msgstr ""
+
+#: prefs.js
+msgid "Follow all sound"
+msgstr ""
+
+#: prefs.js
+msgid "Calls and games too, even with nothing playing"
+msgstr ""
+
+#: prefs.js
+msgid "Shape"
+msgstr ""
+
+#: prefs.js
+msgid "Segments"
+msgstr ""
+
+#: prefs.js
+msgid "Solid"
+msgstr ""
+
+#: prefs.js
+msgid "Mirrored"
+msgstr ""
+
+#: prefs.js
+msgid "Waves"
+msgstr ""
+
+#: prefs.js
+msgid "Ribbon"
+msgstr ""
+
+#: prefs.js
+msgid "For solid and mirrored columns"
+msgstr ""
+
+#: prefs.js
+msgid "Colours"
+msgstr ""
+
+#: prefs.js
+msgid "Theme colour"
+msgstr ""
+
+#: prefs.js
+msgid "Red at the top"
+msgstr ""
+
+#: prefs.js
+msgid "Green to red"
+msgstr ""
+
+#: prefs.js
+msgid "Rainbow"
+msgstr ""
+
+#: prefs.js
+msgid "Columns"
+msgstr ""
+
+#: prefs.js
+msgid "More columns make the icon wider"
+msgstr ""
+
+#: prefs.js
+msgid "Range"
+msgstr ""
+
+#: prefs.js
+msgid ""
+"Decibels under the loudest note that still show; fewer make the spectrum "
+"lower and livelier"
+msgstr ""
+
+#: prefs.js
+msgid "Peak markers"
+msgstr ""
+
+#: prefs.js
+msgid "Hold the top of each column for a moment"
+msgstr ""
+
+#: prefs.js
+msgid "Track next to the spectrum"
+msgstr ""
+
+#: prefs.js
+msgid "Same as the panel"
+msgstr ""
+
+#: prefs.js
+msgid "Visibility"
+msgstr ""
+
+#: prefs.js
+msgid "Built-in controls"
+msgstr ""
+
+#: prefs.js
+msgid "Hide the built-in media controls"
+msgstr ""
+
+#: prefs.js
+msgid "Keep GNOME's own player out of the notification list"
+msgstr ""
+
+#: prefs.js
+msgid "Ignored players"
+msgstr ""
+
+#: prefs.js
+msgid ""
+"These get no card. A name is matched against the app id, the bus name and "
+"the name the player reports."
+msgstr ""
+
+#: prefs.js
+msgid "Add a player"
+msgstr ""
+
+#: prefs.js
+msgid "Whatever is playing, from the top bar"
+msgstr ""
+
+#: prefs.js
+msgid "Project page"
+msgstr ""
+
+#: prefs.js
+msgid "Report a problem"
+msgstr ""
+
+#: prefs.js
+msgid "Request a feature"
+msgstr ""
+
+#: prefs.js
+msgid ""
+"Something it does wrong, or something it does not do yet - either one "
+"belongs in an issue."
+msgstr ""
+
+#: prefs.js
+msgid "Support"
+msgstr ""
+
+#: prefs.js
+msgid "The extension is free and stays free. If it earned a coffee ☕"
+msgstr ""
+
+#: prefs.js
+msgid "GitHub Sponsors"
+msgstr ""
+
+#: prefs.js
+msgid "Monthly or one time"
+msgstr ""
+
+#: prefs.js
+msgid "PayPal"
+msgstr ""
+
+#: prefs.js
+msgid "Cryptocurrency"
+msgstr ""
+
+#: prefs.js
+msgid "Address"
+msgstr ""
+
+#: prefs.js
+msgid "Copy the address"
+msgstr ""
+
+#: prefs.js
+#, javascript-format
+msgid "The %s address as a QR code"
+msgstr ""
+
+#: prefs.js
+#, javascript-format
+msgid "%s address copied"
+msgstr ""
+
+#: prefs.js
+msgid "Reset all settings"
+msgstr ""
+
+#: prefs.js
+msgid "Card, Panel and Players back to their defaults"
+msgstr ""
+
+#: prefs.js
+msgid "Reset…"
+msgstr ""
+
+#: prefs.js
+msgid "Reset all settings?"
+msgstr ""
+
+#: prefs.js
+msgid ""
+"Every option goes back to its default, and ignored players get their cards "
+"again."
+msgstr ""
+
+#: prefs.js
+msgid "Cancel"
+msgstr ""
+
+#: prefs.js
+msgid "Reset"
+msgstr ""
+
+#: prefs.js
+msgid "All settings are back to their defaults"
+msgstr ""
+
+#: prefs.js
+msgid "Every player gets a card"
+msgstr ""
+
+#: prefs.js
+msgid "Show this player again"
+msgstr ""
+
+#: prefs.js
+msgid "Search apps, or type a name"
+msgstr ""
+
+#: prefs.js
+#, javascript-format
+msgid "Use “%s”"
+msgstr ""

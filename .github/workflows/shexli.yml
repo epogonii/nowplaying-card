@@ -18,15 +18,22 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      - name: Install msgfmt
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gettext
+
       - name: Build the zip
         run: |
           python3 tools/gen-stylesheets.py
+          tools/gen-locale.sh
           zip -r nowplaying@epogonii.github.io.shell-extension.zip \
             metadata.json extension.js prefs.js spectrum.js stylesheet.css \
             stylesheet-light.css stylesheet-dark.css LICENSE \
             icons/qr/bitcoin.svg icons/qr/ethereum.svg \
             icons/qr/solana.svg \
-            schemas/org.gnome.shell.extensions.nowplaying.gschema.xml
+            schemas/org.gnome.shell.extensions.nowplaying.gschema.xml \
+            locale
 
       - uses: actions/setup-python@v5
         with:

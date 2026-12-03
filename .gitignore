@@ -4,6 +4,9 @@ schemas/gschemas.compiled
 # Built by gnome-extensions pack.
 *.shell-extension.zip
 
+# Compiled from po/ by tools/gen-locale.sh.
+locale/
+
 # The nested shell writes a home of its own; only the fixtures are kept.
 tools/nested/nested-home/cache/
 tools/nested/nested-home/config/
