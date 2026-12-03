@@ -1455,9 +1455,7 @@ class ScrollingLabel extends St.Widget {
 
         // Right-to-left text starts at the right end, so that end is the one
         // in view and the text walks the other way.
-        this._rtl = overflow > 0 &&
-            this._label.clutter_text.get_layout().get_line_readonly(0)
-                .get_resolved_direction() === Pango.Direction.RTL;
+        this._rtl = overflow > 0 && this._isRtl();
 
         // Taller text sits centred on the line, and only the sides are cut.
         const [, labelHeight] = this._label.get_preferred_height(-1);
@@ -1482,6 +1480,18 @@ class ScrollingLabel extends St.Widget {
             this._overflow = overflow;
             this._queueRestart();
         }
+    }
+
+    // The direction Pango gives the line: the first letter that has one, or
+    // the label's own when none does. Taken from the text, because GJS on
+    // GNOME 45 and 46 throws the first time a layout line is read.
+    _isRtl() {
+        const dir = Pango.find_base_dir(this._label.text, -1);
+        if (dir !== Pango.Direction.NEUTRAL)
+            return dir === Pango.Direction.RTL;
+
+        return this._label.clutter_text.get_layout().get_context()
+            .get_base_dir() === Pango.Direction.RTL;
     }
 
     // Transitions cannot be started while the actor is being allocated.
