@@ -1,0 +1,632 @@
+# Simplified Chinese translation of Now Playing Card.
+# This file is distributed under the same license as the Now Playing Card package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Now Playing Card\n"
+"Report-Msgid-Bugs-To: https://github.com/epogonii/nowplaying-card/issues\n"
+"POT-Creation-Date: 2026-11-30 10:33+0200\n"
+"PO-Revision-Date: 2026-12-03 10:44+0200\n"
+"Last-Translator: \n"
+"Language-Team: Chinese (Simplified)\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: extension.js
+msgid "Nothing playing"
+msgstr "未在播放"
+
+#: extension.js
+msgid "Now Playing"
+msgstr "正在播放"
+
+#: extension.js prefs.js
+msgid "Always Show in Top Bar"
+msgstr "始终在顶栏显示"
+
+#: extension.js prefs.js
+msgid "Show When Active"
+msgstr "有播放器时显示"
+
+#: extension.js prefs.js
+msgid "Don't Show in Top Bar"
+msgstr "不在顶栏显示"
+
+#: extension.js
+msgid "Settings"
+msgstr "设置"
+
+#: prefs.js
+msgid "Card"
+msgstr "卡片"
+
+#: prefs.js
+msgid "Panel"
+msgstr "顶栏"
+
+#: prefs.js
+msgid "Players"
+msgstr "播放器"
+
+#: prefs.js
+msgid "About"
+msgstr "关于"
+
+#: prefs.js
+msgid "Placement"
+msgstr "位置"
+
+#: prefs.js
+msgid "Location"
+msgstr "显示位置"
+
+#: prefs.js
+msgid "Own panel button, or embedded in Quick Settings"
+msgstr "独立的顶栏按钮，或嵌入快速设置"
+
+#: prefs.js
+msgid "Panel button"
+msgstr "顶栏按钮"
+
+#: prefs.js
+msgid "Quick Settings"
+msgstr "快速设置"
+
+#: prefs.js
+msgid "Panel area"
+msgstr "顶栏区域"
+
+#: prefs.js
+msgid "Left"
+msgstr "左侧"
+
+#: prefs.js
+msgid "Center"
+msgstr "中间"
+
+#: prefs.js
+msgid "Right"
+msgstr "右侧"
+
+#: prefs.js
+msgid "Position"
+msgstr "顺序"
+
+#: prefs.js
+msgid "Order within the panel area"
+msgstr "在顶栏区域内的排列顺序"
+
+#: prefs.js
+msgid "Only used by the own-button mode."
+msgstr "仅在独立按钮模式下生效。"
+
+#: prefs.js
+msgid "Track in the panel"
+msgstr "顶栏中的曲目信息"
+
+#: prefs.js
+msgid "Text shown next to the icon"
+msgstr "显示在图标旁的文字"
+
+#: prefs.js
+msgid "Nothing"
+msgstr "无"
+
+#: prefs.js
+msgid "Title"
+msgstr "标题"
+
+#: prefs.js
+msgid "Artist and title"
+msgstr "艺人和标题"
+
+#: prefs.js
+msgid "Text width"
+msgstr "文字宽度"
+
+#: prefs.js
+msgid "Longest the text may get, in pixels"
+msgstr "文字的最大宽度，单位为像素"
+
+#: prefs.js
+msgid "Fixed text width"
+msgstr "固定文字宽度"
+
+#: prefs.js
+msgid "Keep the full width, so nothing moves between tracks"
+msgstr "始终占满宽度，切换曲目时旁边的内容不会移动"
+
+#: prefs.js
+msgid "Icon in the panel"
+msgstr "顶栏中的图标"
+
+#: prefs.js
+msgid "The equalizer next to the text, or the text alone"
+msgstr "在文字旁显示均衡器，或只显示文字"
+
+#: prefs.js
+msgid "Player icon"
+msgstr "播放器图标"
+
+#: prefs.js
+msgid "The app that is playing, next to the equalizer or in its place"
+msgstr "正在播放的应用，显示在均衡器旁或代替均衡器"
+
+#: prefs.js
+msgid "Scrolling over the button"
+msgstr "在按钮上滚动"
+
+#: prefs.js
+msgid "Switch tracks"
+msgstr "切换曲目"
+
+#: prefs.js
+msgid "Change volume"
+msgstr "调节音量"
+
+#: prefs.js
+msgid "Reverse direction"
+msgstr "反转方向"
+
+#: prefs.js
+msgid "Scroll down for the next track"
+msgstr "向下滚动切换到下一首"
+
+#: prefs.js
+msgid "Volume step"
+msgstr "音量步长"
+
+#: prefs.js
+msgid "Percent per notch of the wheel"
+msgstr "滚轮每转一格调节的百分比"
+
+#: prefs.js
+msgid "Controls in the panel"
+msgstr "顶栏中的控制按钮"
+
+#: prefs.js
+msgid "Transport buttons next to the icon"
+msgstr "图标旁的播放控制按钮"
+
+#: prefs.js
+msgid "Controls shown"
+msgstr "显示的按钮"
+
+#: prefs.js
+msgid "Previous, play and next"
+msgstr "上一首、播放和下一首"
+
+#: prefs.js
+msgid "Play and pause only"
+msgstr "仅播放和暂停"
+
+#: prefs.js
+msgid "Middle click"
+msgstr "中键点击"
+
+#: prefs.js
+msgid "Play or pause"
+msgstr "播放或暂停"
+
+#: prefs.js
+msgid "Next track"
+msgstr "下一首"
+
+#: prefs.js
+msgid "Right click"
+msgstr "右键点击"
+
+#: prefs.js
+msgid "Menu"
+msgstr "菜单"
+
+#: prefs.js
+msgid "Card size"
+msgstr "卡片大小"
+
+#: prefs.js
+msgid "With several players one card is open and the rest are rows"
+msgstr "有多个播放器时只展开一张卡片，其余显示为单行"
+
+#: prefs.js
+msgid "Accordion"
+msgstr "自动折叠"
+
+#: prefs.js
+msgid "Always full"
+msgstr "始终完整"
+
+#: prefs.js
+msgid "Always compact"
+msgstr "始终紧凑"
+
+#: prefs.js
+msgid "Cards at once"
+msgstr "同时显示的卡片数"
+
+#: prefs.js
+msgid "Extra players wait their turn; what is playing always gets a card"
+msgstr "多出的播放器需排队等候；正在播放的总会显示卡片"
+
+#: prefs.js
+msgid "Playing player first"
+msgstr "正在播放的优先"
+
+#: prefs.js
+msgid "Keep the card that is playing at the top of the stack"
+msgstr "将正在播放的卡片保持在最上方"
+
+#: prefs.js
+msgid "Cover size"
+msgstr "封面大小"
+
+#: prefs.js
+msgid "Medium is as tall as the text beside it"
+msgstr "“中”与旁边的文字等高"
+
+#: prefs.js
+msgid "Small"
+msgstr "小"
+
+#: prefs.js
+msgid "Medium"
+msgstr "中"
+
+#: prefs.js
+msgid "Large"
+msgstr "大"
+
+#: prefs.js
+msgid "Album art"
+msgstr "专辑封面"
+
+#: prefs.js
+msgid "Off, the player's icon stands in for the picture"
+msgstr "关闭时以播放器图标代替封面图片"
+
+#: prefs.js
+msgid "Show the progress bar"
+msgstr "显示进度条"
+
+#: prefs.js
+msgid "Position and length of the track"
+msgstr "曲目的当前位置和总时长"
+
+#: prefs.js
+msgid "Show the volume slider"
+msgstr "显示音量滑块"
+
+#: prefs.js
+msgid "Only for players that carry a volume of their own"
+msgstr "仅适用于有独立音量的播放器"
+
+#: prefs.js
+msgid "Show shuffle and repeat"
+msgstr "显示随机播放和循环播放"
+
+#: prefs.js
+msgid "Only for players that support them"
+msgstr "仅适用于支持这些功能的播放器"
+
+#: prefs.js
+msgid "Scroll long text"
+msgstr "滚动显示长文本"
+
+#: prefs.js
+msgid "Move a title sideways instead of cutting it off"
+msgstr "横向滚动标题，而不是将其截断"
+
+#: prefs.js
+msgid "Icon"
+msgstr "图标"
+
+#: prefs.js
+msgid "The equalizer, both in the top bar and on the card."
+msgstr "顶栏和卡片上的均衡器。"
+
+#: prefs.js
+msgid "Icon style"
+msgstr "图标样式"
+
+#: prefs.js
+msgid "Shape of the equalizer bars"
+msgstr "均衡器竖条的形状"
+
+#: prefs.js
+msgid "Square ends"
+msgstr "直角"
+
+#: prefs.js
+msgid "Rounded ends"
+msgstr "圆角"
+
+#: prefs.js
+msgid "Cycling colours"
+msgstr "循环变色"
+
+#: prefs.js
+msgid "Accent colour"
+msgstr "强调色"
+
+#: prefs.js
+msgid "Bars in the system accent colour, GNOME 47 or later"
+msgstr "竖条使用系统强调色，需要 GNOME 47 或更高版本"
+
+#: prefs.js
+msgid "Animate the icon"
+msgstr "图标动画"
+
+#: prefs.js
+msgid "Move the equalizer bars during playback"
+msgstr "播放时让均衡器竖条跳动"
+
+#: prefs.js
+msgid "Frames a second"
+msgstr "每秒帧数"
+
+#: prefs.js
+msgid "Fewer cost the shell less"
+msgstr "帧数越少，GNOME Shell 的开销越小"
+
+#: prefs.js
+msgid "Spectrum analyzer"
+msgstr "频谱分析器"
+
+#: prefs.js
+msgid ""
+"Columns in the top bar that follow what is playing; the bars on the card "
+"follow it too. The sound is measured on this computer and kept nowhere. "
+"Without GStreamer's PulseAudio plugin the equalizer only pretends, and "
+"before GNOME 50.2 the microphone indicator shows while it listens."
+msgstr ""
+"顶栏中随播放内容跳动的频谱柱，卡片上的竖条也会随之跳动。声音只在本机上分析，"
+"不会保存到任何地方。缺少 GStreamer 的 PulseAudio 插件时，均衡器只是模拟跳动；"
+"在 GNOME 50.2 之前，监听期间会显示麦克风指示器。"
+
+#: prefs.js
+msgid "Show the spectrum"
+msgstr "显示频谱"
+
+#: prefs.js
+msgid "In place of the bars in the top bar"
+msgstr "代替顶栏中的竖条"
+
+#: prefs.js
+msgid "Follow all sound"
+msgstr "跟随所有声音"
+
+#: prefs.js
+msgid "Calls and games too, even with nothing playing"
+msgstr "包括通话和游戏，即使没有播放任何内容"
+
+#: prefs.js
+msgid "Shape"
+msgstr "形状"
+
+#: prefs.js
+msgid "Segments"
+msgstr "分段"
+
+#: prefs.js
+msgid "Solid"
+msgstr "实心"
+
+#: prefs.js
+msgid "Mirrored"
+msgstr "镜像"
+
+#: prefs.js
+msgid "Waves"
+msgstr "波浪"
+
+#: prefs.js
+msgid "Ribbon"
+msgstr "丝带"
+
+#: prefs.js
+msgid "For solid and mirrored columns"
+msgstr "适用于实心和镜像频谱柱"
+
+#: prefs.js
+msgid "Colours"
+msgstr "颜色"
+
+#: prefs.js
+msgid "Theme colour"
+msgstr "主题色"
+
+#: prefs.js
+msgid "Red at the top"
+msgstr "顶部为红色"
+
+#: prefs.js
+msgid "Green to red"
+msgstr "由绿到红"
+
+#: prefs.js
+msgid "Rainbow"
+msgstr "彩虹"
+
+#: prefs.js
+msgid "Columns"
+msgstr "柱数"
+
+#: prefs.js
+msgid "More columns make the icon wider"
+msgstr "柱数越多，图标越宽"
+
+#: prefs.js
+msgid "Range"
+msgstr "范围"
+
+#: prefs.js
+msgid ""
+"Decibels under the loudest note that still show; fewer make the spectrum "
+"lower and livelier"
+msgstr "比最响的音低多少分贝以内仍会显示；数值越小，频谱越低、越活跃"
+
+#: prefs.js
+msgid "Peak markers"
+msgstr "峰值标记"
+
+#: prefs.js
+msgid "Hold the top of each column for a moment"
+msgstr "峰值在每根频谱柱顶端短暂停留"
+
+#: prefs.js
+msgid "Track next to the spectrum"
+msgstr "频谱旁的曲目信息"
+
+#: prefs.js
+msgid "Same as the panel"
+msgstr "与顶栏相同"
+
+#: prefs.js
+msgid "Visibility"
+msgstr "可见性"
+
+#: prefs.js
+msgid "Built-in controls"
+msgstr "内置控件"
+
+#: prefs.js
+msgid "Hide the built-in media controls"
+msgstr "隐藏内置媒体控件"
+
+#: prefs.js
+msgid "Keep GNOME's own player out of the notification list"
+msgstr "不在通知列表中显示 GNOME 自带的播放器"
+
+#: prefs.js
+msgid "Ignored players"
+msgstr "忽略的播放器"
+
+#: prefs.js
+msgid ""
+"These get no card. A name is matched against the app id, the bus name and "
+"the name the player reports."
+msgstr ""
+"这些播放器不会显示卡片。名称会与应用 ID、总线名称以及播放器自报的名称进行匹"
+"配。"
+
+#: prefs.js
+msgid "Add a player"
+msgstr "添加播放器"
+
+#: prefs.js
+msgid "Whatever is playing, from the top bar"
+msgstr "正在播放的一切，尽在顶栏"
+
+#: prefs.js
+msgid "Project page"
+msgstr "项目主页"
+
+#: prefs.js
+msgid "Report a problem"
+msgstr "报告问题"
+
+#: prefs.js
+msgid "Request a feature"
+msgstr "功能建议"
+
+#: prefs.js
+msgid ""
+"Something it does wrong, or something it does not do yet - either one "
+"belongs in an issue."
+msgstr "无论是哪里出了问题，还是缺少某项功能，都欢迎提交 Issue。"
+
+#: prefs.js
+msgid "Support"
+msgstr "支持"
+
+#: prefs.js
+msgid "The extension is free and stays free. If it earned a coffee ☕"
+msgstr "本扩展免费，且将一直免费。如果觉得好用，欢迎请我喝杯咖啡 ☕"
+
+#: prefs.js
+msgid "GitHub Sponsors"
+msgstr "GitHub Sponsors"
+
+#: prefs.js
+msgid "Monthly or one time"
+msgstr "按月或一次性"
+
+#: prefs.js
+msgid "PayPal"
+msgstr "PayPal"
+
+#: prefs.js
+msgid "Cryptocurrency"
+msgstr "加密货币"
+
+#: prefs.js
+msgid "Address"
+msgstr "地址"
+
+#: prefs.js
+msgid "Copy the address"
+msgstr "复制地址"
+
+#: prefs.js
+#, javascript-format
+msgid "The %s address as a QR code"
+msgstr "%s 地址的二维码"
+
+#: prefs.js
+#, javascript-format
+msgid "%s address copied"
+msgstr "已复制 %s 地址"
+
+#: prefs.js
+msgid "Reset all settings"
+msgstr "重置所有设置"
+
+#: prefs.js
+msgid "Card, Panel and Players back to their defaults"
+msgstr "将“卡片”“顶栏”和“播放器”页面恢复为默认值"
+
+#: prefs.js
+msgid "Reset…"
+msgstr "重置…"
+
+#: prefs.js
+msgid "Reset all settings?"
+msgstr "重置所有设置？"
+
+#: prefs.js
+msgid ""
+"Every option goes back to its default, and ignored players get their cards "
+"again."
+msgstr "所有选项都将恢复为默认值，被忽略的播放器也会重新显示卡片。"
+
+#: prefs.js
+msgid "Cancel"
+msgstr "取消"
+
+#: prefs.js
+msgid "Reset"
+msgstr "重置"
+
+#: prefs.js
+msgid "All settings are back to their defaults"
+msgstr "所有设置已恢复为默认值"
+
+#: prefs.js
+msgid "Every player gets a card"
+msgstr "所有播放器都会显示卡片"
+
+#: prefs.js
+msgid "Show this player again"
+msgstr "重新显示此播放器"
+
+#: prefs.js
+msgid "Search apps, or type a name"
+msgstr "搜索应用，或输入名称"
+
+#: prefs.js
+#, javascript-format
+msgid "Use “%s”"
+msgstr "使用“%s”"
