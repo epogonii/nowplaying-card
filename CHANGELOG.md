@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.22
+
+- The preferences and the panel menu now come in Russian.
+
 ## 1.0.21
 
 - On GNOME 45 and 46 the change in 1.0.20 that starts right-to-left titles
