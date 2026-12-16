@@ -56,7 +56,7 @@ In place of the bars, a spectrum analyzer that moves with the sound itself:
   </picture>
 </p>
 
-Or the hills of the icon, drifting by and rising with it:
+Or three grey hills, drifting by and rising with it:
 
 <p align="center">
   <picture>

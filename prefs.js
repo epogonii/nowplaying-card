@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import Adw from 'gi://Adw';
-import Cairo from 'cairo';
 import Gdk from 'gi://Gdk';
 import Gio from 'gi://Gio';
 import GObject from 'gi://GObject';
@@ -40,30 +39,23 @@ const WALLETS = [
 const QR_DIR = 'icons/qr';
 const QR_SIZE = 168;
 
-// The icon at the top of the About page: the hills of tools/gen-icon.py, drawn
-// here so they drift the way they do in the README. Same numbers as there.
+// The icon at the top of the About page: the note of tools/gen-icon.py, drawn
+// here so it sways the way it does in the README. Same numbers as there.
 const LOGO_SIZE = 96;
-const LOGO_CORNER = 0.22;
-const LOGO_TILE = [0.14, 0.14, 0.15];
-const LOGO_RIM = 0.0078;
-const LOGO_RIM_ALPHA = 0.20;
-const LOGO_HILLS = [
-    [[0.42, 0.42, 0.43], 0.55, 0.488, 0.117, 0.7, 0],
-    [[0.68, 0.68, 0.67], 0.75, 0.625, 0.090, 0.95, 1],
-    [[0.89, 0.88, 0.85], 0.95, 0.762, 0.066, 1.2, 2],
-];
-const LOGO_STEP = 0.008;
-const LOGO_HAZE = [0.68, 0.68, 0.67];
-const LOGO_HAZE_ALPHA = 0.16;
-const LOGO_HAZE_DEPTH = 0.12;
-const LOGO_LOOP_S = 9;
-const LOGO_TURNS = [1, 2, 3];
-const LOGO_BEATS = 6;
-const LOGO_RISE = 0.3;
-const LOGO_REACT = [0.06, 0.06, 0.065];
-const LOGO_SWELL_WIDTH = 0.2;
-const LOGO_SWELLS = 2;
-const LOGO_CROSSINGS = [1, 1, 2];
+const LOGO_TILE = [0.97, 0.97, 0.96];
+const LOGO_INK = [0.11, 0.11, 0.12];
+const LOGO_CORNER = 0.23;
+const LOGO_RIM = 0.008;
+const LOGO_RIM_ALPHA = 0.10;
+const LOGO_LINE = 0.034;
+const LOGO_HEAD = 0.09;
+const LOGO_STEMS = [[0.413, 0.297, 0.679], [0.734, 0.226, 0.616]];
+const LOGO_BEND = 0.07;
+const LOGO_STEM_CURVE = 0.36;
+const LOGO_TILT = 0.19;
+const LOGO_SHIFT = 0.06;
+const LOGO_DIP = 0.022;
+const LOGO_LOOP_S = 1.12;
 
 const VISIBILITIES = ['always', 'active', 'never'];
 const IGNORED_KEY = 'ignored-players';
@@ -978,85 +970,84 @@ export default class NowPlayingPreferences extends ExtensionPreferences {
     }
 }
 
-function roundedRect(cr, x, y, size, radius) {
+function roundedRect(cr, size, radius) {
     cr.newSubPath();
-    cr.arc(x + size - radius, y + radius, radius, -Math.PI / 2, 0);
-    cr.arc(x + size - radius, y + size - radius, radius, 0, Math.PI / 2);
-    cr.arc(x + radius, y + size - radius, radius, Math.PI / 2, Math.PI);
-    cr.arc(x + radius, y + radius, radius, Math.PI, 3 * Math.PI / 2);
+    cr.arc(size - radius, radius, radius, -Math.PI / 2, 0);
+    cr.arc(size - radius, size - radius, radius, 0, Math.PI / 2);
+    cr.arc(radius, size - radius, radius, Math.PI / 2, Math.PI);
+    cr.arc(radius, radius, radius, Math.PI, 3 * Math.PI / 2);
     cr.closePath();
 }
 
-// Eases up from nothing to its top at LOGO_RISE into the beat, then dies away.
-function swell(into) {
-    const x = into / LOGO_RISE;
-    return x * x * Math.exp(2 * (1 - x));
+// From 1 on one side to -1 on the other, resting a little at each.
+function sway(t) {
+    const turn = 2 * Math.PI * t;
+    return Math.cos(turn - 0.35 * Math.sin(2 * turn));
 }
 
-function lift(k, t, x) {
-    let total = 0;
-    for (let j = 0; j < LOGO_SWELLS; j++) {
-        const centre = (j / LOGO_SWELLS + k * 0.3 + LOGO_CROSSINGS[k] * t) % 1;
-        let gap = Math.abs(x - centre);
-        gap = Math.min(gap, 1 - gap);
-        total += Math.exp(-((gap / LOGO_SWELL_WIDTH) ** 2));
-    }
-    return total;
+// 1 on each of the two beats, down fast and up slowly.
+function dip(t) {
+    const turn = 4 * Math.PI * t;
+    return 0.5 + 0.5 * Math.cos(turn + 0.4 * (Math.cos(turn) - 1));
+}
+
+// Rounds the corner at (cx, cy) on the way from (x1, y1) to (x2, y2).
+function bend(cr, x1, y1, cx, cy, x2, y2) {
+    cr.curveTo(
+        x1 + (cx - x1) * 2 / 3, y1 + (cy - y1) * 2 / 3,
+        x2 + (cx - x2) * 2 / 3, y2 + (cy - y2) * 2 / 3,
+        x2, y2);
 }
 
 // t runs from 0 to 1 over the loop; null draws the still icon.
 function paintLogo(cr, size, t) {
-    let louds = null;
-    if (t !== null) {
-        const beat = Math.floor(t * LOGO_BEATS);
-        const into = t * LOGO_BEATS - beat;
-        const kick = swell(into);
-        louds = [
-            0.15 + 0.85 * kick,
-            0.15 + 0.85 * (beat % 2 === 1 ? kick : 0),
-            0.2 + 0.8 * Math.exp(-(((into - 0.5) * 4) ** 2)),
-        ];
-    }
-
-    roundedRect(cr, 0, 0, size, size * LOGO_CORNER);
+    cr.scale(size, size);
+    roundedRect(cr, 1, LOGO_CORNER);
     cr.setSourceRGB(...LOGO_TILE);
     cr.fillPreserve();
     cr.save();
-    cr.clip();
-
-    const step = size * LOGO_STEP;
-    LOGO_HILLS.forEach(([colour, alpha, base, height, humps, start], k) => {
-        const shift = t === null ? 0 : -2 * Math.PI * LOGO_TURNS[k] * t;
-        cr.moveTo(0, size);
-        for (let x = 0; x <= size + step; x += step) {
-            const angle = x / size * Math.PI * humps * 2 + start + shift;
-            let y = base - height * Math.sin(angle);
-            if (louds)
-                y -= LOGO_REACT[k] * louds[k] * lift(k, t, Math.min(x / size, 1));
-            cr.lineTo(x, size * y);
-        }
-        cr.lineTo(size, size);
-        cr.closePath();
-        cr.setSourceRGBA(...colour, alpha);
-        cr.fillPreserve();
-
-        if (k < LOGO_HILLS.length - 1) {
-            const top = size * (base - height);
-            const fog = new Cairo.LinearGradient(0, top, 0,
-                top + size * (2 * height + LOGO_HAZE_DEPTH));
-            fog.addColorStopRGBA(0, ...LOGO_HAZE, 0);
-            fog.addColorStopRGBA(1, ...LOGO_HAZE, LOGO_HAZE_ALPHA);
-            cr.setSource(fog);
-            cr.fill();
-        } else {
-            cr.newPath();
-        }
-    });
+    cr.clipPreserve();
+    cr.setSourceRGBA(0, 0, 0, LOGO_RIM_ALPHA);
+    cr.setLineWidth(2 * LOGO_RIM);
+    cr.stroke();
     cr.restore();
 
-    const inset = size * LOGO_RIM / 2;
-    roundedRect(cr, inset, inset, size - 2 * inset, size * LOGO_CORNER - inset);
-    cr.setLineWidth(size * LOGO_RIM);
-    cr.setSourceRGBA(1, 1, 1, LOGO_RIM_ALPHA);
+    const side = t === null ? 0 : sway(t);
+    const down = t === null ? 0 : dip(t);
+    const [[x1, top1, foot1], [x2, top2, foot2]] = LOGO_STEMS;
+    // The middle of the beam, and from there to its right end.
+    const cx = (x1 + x2) / 2 + LOGO_SHIFT * side;
+    const cy = (top1 + top2) / 2 + LOGO_DIP * down;
+    const cos = Math.cos(LOGO_TILT * side);
+    const sin = Math.sin(LOGO_TILT * side);
+    const half = (x2 - x1) / 2;
+    const rise = (top2 - top1) / 2;
+    const ex = half * cos - rise * sin;
+    const ey = half * sin + rise * cos;
+
+    const length = Math.hypot(ex, ey);
+    const dx = ex / length * LOGO_BEND;
+    const dy = ey / length * LOGO_BEND;
+    // Where each stem meets its corner, and how far its curve reaches.
+    const lx = cx - ex - sin * LOGO_BEND;
+    const ly = cy - ey + cos * LOGO_BEND;
+    const rx = cx + ex - sin * LOGO_BEND;
+    const ry = cy + ey + cos * LOGO_BEND;
+    const reach1 = LOGO_STEM_CURVE * Math.hypot(lx - x1, ly - foot1);
+    const reach2 = LOGO_STEM_CURVE * Math.hypot(rx - x2, ry - foot2);
+
+    cr.setSourceRGB(...LOGO_INK);
+    cr.setLineWidth(LOGO_LINE);
+    cr.moveTo(x1, foot1);
+    cr.curveTo(x1, foot1 - reach1, lx - sin * reach1, ly + cos * reach1, lx, ly);
+    bend(cr, lx, ly, cx - ex, cy - ey, cx - ex + dx, cy - ey + dy);
+    cr.lineTo(cx + ex - dx, cy + ey - dy);
+    bend(cr, cx + ex - dx, cy + ey - dy, cx + ex, cy + ey, rx, ry);
+    cr.curveTo(rx - sin * reach2, ry + cos * reach2, x2, foot2 - reach2, x2, foot2);
     cr.stroke();
+
+    for (const [x, , foot] of LOGO_STEMS) {
+        cr.arc(x + LOGO_LINE / 2 - LOGO_HEAD, foot, LOGO_HEAD, 0, 2 * Math.PI);
+        cr.fill();
+    }
 }
