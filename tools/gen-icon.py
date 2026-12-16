@@ -46,6 +46,12 @@ DIP = 0.022
 LOOP_S = 1.12
 FPS = 50
 
+# icon.png is shown at 32 on the white pages of extensions.gnome.org, so it is
+# dark and the note larger, with the middle of the note in the middle.
+SITE_ZOOM = 1.2
+SITE_HEAD = 0.095
+SITE_MIDDLE = (0.4955, 0.4915)
+
 
 def rounded_rect(cr, size, radius):
     cr.new_sub_path()
@@ -75,11 +81,13 @@ def bend(cr, corner, end):
                 *(p + (c - p) * 2 / 3 for p, c in zip(end, corner)), *end)
 
 
-def paint(cr, size, t=None):
-    """t runs from 0 to 1 over the loop; None draws the still icon."""
+def paint(cr, size, t=None, dark=True):
+    """t runs from 0 to 1 over the loop; None draws the still icon.png."""
+    tile, ink = (INK, TILE) if dark else (TILE, INK)
+    head = SITE_HEAD if t is None else HEAD
     cr.scale(size, size)
     rounded_rect(cr, 1, CORNER)
-    cr.set_source_rgb(*TILE)
+    cr.set_source_rgb(*tile)
     cr.fill_preserve()
     cr.save()
     cr.clip_preserve()
@@ -87,6 +95,11 @@ def paint(cr, size, t=None):
     cr.set_line_width(2 * RIM)
     cr.stroke()
     cr.restore()
+    cr.new_path()
+    if t is None:
+        cr.translate(0.5, 0.5)
+        cr.scale(SITE_ZOOM, SITE_ZOOM)
+        cr.translate(-SITE_MIDDLE[0], -SITE_MIDDLE[1])
 
     side, down = (0, 0) if t is None else (sway(t), dip(t))
     (x1, top1, foot1), (x2, top2, foot2) = STEMS
@@ -105,7 +118,7 @@ def paint(cr, size, t=None):
     reach1 = STEM_CURVE * math.hypot(lx - x1, ly - foot1)
     reach2 = STEM_CURVE * math.hypot(rx - x2, ry - foot2)
 
-    cr.set_source_rgb(*INK)
+    cr.set_source_rgb(*ink)
     cr.set_line_width(LINE)
     cr.move_to(x1, foot1)
     cr.curve_to(x1, foot1 - reach1, lx - sin * reach1, ly + cos * reach1, lx, ly)
@@ -116,13 +129,13 @@ def paint(cr, size, t=None):
     cr.stroke()
 
     for x, _, foot in STEMS:
-        cr.arc(x + LINE / 2 - HEAD, foot, HEAD, 0, 2 * math.pi)
+        cr.arc(x + LINE / 2 - head, foot, head, 0, 2 * math.pi)
         cr.fill()
 
 
-def draw(size, t=None):
+def draw(size, t=None, dark=True):
     surface = cairo.ImageSurface(cairo.FORMAT_ARGB32, RENDER, RENDER)
-    paint(cairo.Context(surface), RENDER, t)
+    paint(cairo.Context(surface), RENDER, t, dark)
     image = Image.frombuffer("RGBA", (RENDER, RENDER), bytes(surface.get_data()),
                              "raw", "BGRa", 0, 1)
     return image.resize((size, size), Image.LANCZOS)
@@ -132,19 +145,21 @@ def main():
     DOCS.mkdir(exist_ok=True)
     draw(ICON).save(DOCS / "icon.png")
 
+    # The light tile for GitHub's dark theme, the dark one for its light theme.
     count = round(LOOP_S * FPS)
-    frames = [draw(FRAME, n / count) for n in range(count)]
-    frames[0].save(
-        DOCS / "equalizer.webp",
-        save_all=True,
-        append_images=frames[1:],
-        duration=round(1000 / FPS),
-        loop=0,
-        lossless=True,
-        method=6,
-    )
+    for name, dark in (("equalizer", False), ("equalizer-light", True)):
+        frames = [draw(FRAME, n / count, dark) for n in range(count)]
+        frames[0].save(
+            DOCS / f"{name}.webp",
+            save_all=True,
+            append_images=frames[1:],
+            duration=round(1000 / FPS),
+            loop=0,
+            lossless=True,
+            method=6,
+        )
 
-    print(f"wrote {DOCS / 'icon.png'} and {DOCS / 'equalizer.webp'}")
+    print(f"wrote icon.png, equalizer.webp and equalizer-light.webp to {DOCS}")
 
 
 if __name__ == "__main__":

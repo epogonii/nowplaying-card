@@ -628,7 +628,7 @@ export default class NowPlayingPreferences extends ExtensionPreferences {
         });
         let t = null;
         logo.set_draw_func((area, cr, width) => {
-            paintLogo(cr, width, t);
+            paintLogo(cr, width, t, !Adw.StyleManager.get_default().dark);
             cr.$dispose();
         });
         if (Gtk.Settings.get_default().gtk_enable_animations) {
@@ -999,11 +999,13 @@ function bend(cr, x1, y1, cx, cy, x2, y2) {
         x2, y2);
 }
 
-// t runs from 0 to 1 over the loop; null draws the still icon.
-function paintLogo(cr, size, t) {
+// t runs from 0 to 1 over the loop; null draws the still icon. The tile is dark
+// in the light style and light in the dark one.
+function paintLogo(cr, size, t, dark) {
+    const [tile, ink] = dark ? [LOGO_INK, LOGO_TILE] : [LOGO_TILE, LOGO_INK];
     cr.scale(size, size);
     roundedRect(cr, 1, LOGO_CORNER);
-    cr.setSourceRGB(...LOGO_TILE);
+    cr.setSourceRGB(...tile);
     cr.fillPreserve();
     cr.save();
     cr.clipPreserve();
@@ -1036,7 +1038,7 @@ function paintLogo(cr, size, t) {
     const reach1 = LOGO_STEM_CURVE * Math.hypot(lx - x1, ly - foot1);
     const reach2 = LOGO_STEM_CURVE * Math.hypot(rx - x2, ry - foot2);
 
-    cr.setSourceRGB(...LOGO_INK);
+    cr.setSourceRGB(...ink);
     cr.setLineWidth(LOGO_LINE);
     cr.moveTo(x1, foot1);
     cr.curveTo(x1, foot1 - reach1, lx - sin * reach1, ly + cos * reach1, lx, ly);

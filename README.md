@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="docs/equalizer.webp" width="128" height="128" alt="Now Playing Card">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="docs/equalizer-light.webp">
+    <img src="docs/equalizer.webp" width="128" height="128" alt="Now Playing Card">
+  </picture>
 </p>
 
 <h1 align="center">Now Playing Card</h1>
