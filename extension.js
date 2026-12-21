@@ -1623,6 +1623,18 @@ function animatePress(button, nudge) {
     });
 }
 
+// A skip button the player cannot use stays in its place, greyed out. By hand
+// rather than with reactive = false, which would let the click through to what
+// is behind it: the card would fold or open the row, the panel button would
+// open its menu.
+function setSensitive(button, sensitive) {
+    button.can_focus = sensitive;
+    if (sensitive)
+        button.remove_style_pseudo_class('insensitive');
+    else
+        button.add_style_pseudo_class('insensitive');
+}
+
 // border-radius doesn't clip children in St, so the cover art gets its corners
 // cut by a shader. GNOME 51 replaced Shell.GLSLEffect with Clutter.ShaderEffect.
 const COVER_CLIP_DECLS = 'uniform vec2 size; uniform vec4 box; uniform float radius;';
@@ -1966,6 +1978,8 @@ const MediaCard = GObject.registerClass({
             }),
         });
         button.connect('clicked', () => {
+            if (button.has_style_pseudo_class('insensitive'))
+                return;
             animatePress(button, nudge);
             callback();
         });
@@ -2126,9 +2140,9 @@ const MediaCard = GObject.registerClass({
             ? 'media-playback-pause-symbolic'
             : 'media-playback-start-symbolic';
 
-        // A player that cannot skip gets no skip buttons at all.
-        this._prevButton.visible = this._player.canGoPrevious;
-        this._nextButton.visible = this._player.canGoNext;
+        // Greyed out, not hidden: a missing button pushed play off the middle.
+        setSensitive(this._prevButton, this._player.canGoPrevious);
+        setSensitive(this._nextButton, this._player.canGoNext);
 
         this._syncShuffle();
         this._syncLoop();
@@ -3836,6 +3850,8 @@ class NowPlayingButton extends PanelMenu.Button {
         });
 
         const act = () => {
+            if (button.has_style_pseudo_class('insensitive'))
+                return;
             animatePress(button, nudge);
             callback();
         };
@@ -4005,8 +4021,10 @@ class NowPlayingButton extends PanelMenu.Button {
             ? 'media-playback-pause-symbolic'
             : 'media-playback-start-symbolic';
         const all = readSetting(this._settings, 'panel-controls-shown') === 'all';
-        this._prevButton.visible = all && player.canGoPrevious;
-        this._nextButton.visible = all && player.canGoNext;
+        this._prevButton.visible = all;
+        this._nextButton.visible = all;
+        setSensitive(this._prevButton, player.canGoPrevious);
+        setSensitive(this._nextButton, player.canGoNext);
     }
 
     // The spectrum's own choice of text, or null when the Panel page decides.

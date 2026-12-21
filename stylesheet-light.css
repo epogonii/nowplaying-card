@@ -290,6 +290,10 @@
     background-color: rgba(0, 0, 0, 0.10); /* np-var: hover */
 }
 
+.np-panel-control:insensitive {
+    color: rgba(0, 0, 0, 0.35); /* np-var: faint */
+}
+
 .np-panel-label {
     padding-right: 2px;
 }
@@ -324,6 +328,7 @@
 .np-dark .np-volume-icon { color: rgba(255, 255, 255, 0.6); }
 .np-dark .np-control-off { color: rgba(255, 255, 255, 0.4); }
 .np-dark .np-panel-control:focus { background-color: rgba(255, 255, 255, 0.14); }
+.np-dark .np-panel-control:insensitive { color: rgba(255, 255, 255, 0.4); }
 .np-light .np-card { background-color: rgba(0, 0, 0, 0.06); }
 .np-light .np-cover-empty { background-color: rgba(0, 0, 0, 0.06); }
 .np-light .np-subtitle { color: rgba(0, 0, 0, 0.55); }
@@ -341,3 +346,4 @@
 .np-light .np-volume-icon { color: rgba(0, 0, 0, 0.55); }
 .np-light .np-control-off { color: rgba(0, 0, 0, 0.35); }
 .np-light .np-panel-control:focus { background-color: rgba(0, 0, 0, 0.10); }
+.np-light .np-panel-control:insensitive { color: rgba(0, 0, 0, 0.35); }

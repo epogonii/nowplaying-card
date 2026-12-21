@@ -128,6 +128,14 @@ function accordion() {
             `[compact=${c._compact} expandable=${c._expandable} h=${c.get_height()}]`).join(' ');
 }
 
+// A skip the player cannot do stays in the row, greyed out.
+function skipState(c) {
+    const on = b => !b.has_style_pseudo_class('insensitive');
+    const ink = b => b.child.get_theme_node().get_foreground_color().to_string();
+    return `prevOn=${on(c._prevButton)} nextOn=${on(c._nextButton)} ` +
+        `prevInk=${ink(c._prevButton)} playInk=${ink(c._playButton)}`;
+}
+
 function shellCpu() {
     const [, bytes] = GLib.file_get_contents('/proc/self/stat');
     const stat = new TextDecoder().decode(bytes);
@@ -195,7 +203,7 @@ export default class ProbeQs extends Extension {
                 log(`PROBE CARD bus=${p.busName} entry="${p._desktopEntry}" pid=${p._pid} ` +
                     `app=${p.app ? p.app.get_id() : 'null'} appIcon=${p.app?.get_icon()?.to_string()} ` +
                     `cover=${c._cover.gicon?.to_string()} title="${c._title.text}" sub="${c._subtitle.text}" ` +
-                    `prev=${c._prevButton.visible} next=${c._nextButton.visible} ` +
+                    `prev=${c._prevButton.visible} next=${c._nextButton.visible} ${skipState(c)} ` +
                     `seek=${c._slider.reactive} len=${c._lengthUs} elapsed="${c._elapsedLabel.text}" ` +
                     `w=${c.get_width()} h=${c.get_height()}`);
             });
@@ -224,7 +232,7 @@ export default class ProbeQs extends Extension {
                 log(`PROBE CARD2 bus=${p.busName} entry="${p._desktopEntry}" ` +
                     `app=${p.app ? p.app.get_id() : 'null'} cover=${c._cover.gicon?.to_string()} ` +
                     `title="${c._title.text}" prev=${c._prevButton.visible} next=${c._nextButton.visible} ` +
-                    `compact=${c._compact} h=${c.get_height()}`);
+                    `${skipState(c)} compact=${c._compact} h=${c.get_height()}`);
             });
             log(`PROBE COUNT2 cards=${cards().length} (expect 3) stackH=${model()?.stack.get_height()}`);
             const src = model()?._source;
@@ -363,6 +371,30 @@ export default class ProbeQs extends Extension {
 
         this._at(62, () => log(`PROBE ACCORDION closed ${accordion()} ` +
             `manual=${model()?.stack._manualCard} (expect all compact)`));
+
+        // A greyed-out skip takes its click and does nothing with it: the row
+        // stays folded and the stub prints no Previous. Reopening expands the
+        // Chrome card, so it is folded first and clicked once it stops moving.
+        const qsMenu = Main.panel.statusArea.quickSettings.menu;
+        const chromeRow = () => cards().find(c => c._player.busName.includes('chromium'));
+        let parked = null;
+        this._at(62.1, () => qsMenu.open(false));
+        this._at(62.3, () => model()?.stack._expandedCard?.emit('expand-request'));
+        this._at(62.55, () => {
+            const row = chromeRow();
+            log(`PROBE DEADSKIP ${row ? skipState(row) : 'no chrome card'} ` +
+                `mapped=${row?._prevButton.mapped} ${accordion()}`);
+            if (!row?._prevButton.mapped)
+                return;
+            parked = global.get_pointer();
+            clickAt(row._prevButton);
+        });
+        this._at(62.75, () => {
+            log(`PROBE DEADSKIP after ${accordion()} (expect all compact, no Previous from chromium)`);
+            qsMenu.close();
+            if (parked)
+                pointer().notify_absolute_motion(GLib.get_monotonic_time(), parked[0], parked[1]);
+        });
 
         this._at(63, () => stateObj()?._settings.set_string('card-layout', 'compact'));
         this._at(65, () => {
@@ -778,10 +810,14 @@ export default class ProbeQs extends Extension {
                 `play=${btn?._playButton.visible} next=${btn?._nextButton.visible} ` +
                 '(expect false, true, false)');
             settings?.set_string('panel-controls-shown', 'all');
+            // Both skips stay in the row and grey out when the player cannot
+            // use them, as on the card.
             const player = btn?._model.activePlayer;
+            const on = b => !b.has_style_pseudo_class('insensitive');
             log(`PROBE CONTROLSET all prev=${btn?._prevButton.visible} ` +
                 `next=${btn?._nextButton.visible} ` +
-                `(expect ${player?.canGoPrevious}, ${player?.canGoNext})`);
+                `prevOn=${btn && on(btn._prevButton)} nextOn=${btn && on(btn._nextButton)} ` +
+                `(expect true, true, ${player?.canGoPrevious}, ${player?.canGoNext})`);
             settings?.set_boolean('panel-controls', false);
         });
         // The accent colour on the bars in the panel and on the card.
