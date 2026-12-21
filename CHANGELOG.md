@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.23
+
+- A card for a player that could not go back or forward left that button
+  out, and play slid off the middle of the row (#27). Both buttons now keep
+  their place and are greyed out while the player cannot use them, on the
+  card and in the panel alike.
+- New switch on the Card page, Icon on the card: turns off the equalizer
+  beside the title (#26). It is on by default, so the card looks as before.
+
 ## 1.0.22
 
 - The preferences and the panel menu now come in Russian.
