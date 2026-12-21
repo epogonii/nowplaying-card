@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Now Playing Card\n"
 "Report-Msgid-Bugs-To: https://github.com/epogonii/nowplaying-card/issues\n"
-"POT-Creation-Date: 2026-11-30 10:33+0200\n"
+"POT-Creation-Date: 2026-12-16 15:06+0200\n"
 "PO-Revision-Date: 2026-12-03 10:44+0200\n"
 "Last-Translator: \n"
 "Language-Team: Chinese (Simplified)\n"
@@ -318,6 +318,14 @@ msgstr "滚动显示长文本"
 #: prefs.js
 msgid "Move a title sideways instead of cutting it off"
 msgstr "横向滚动标题，而不是将其截断"
+
+#: prefs.js
+msgid "Icon on the card"
+msgstr ""
+
+#: prefs.js
+msgid "The equalizer beside the title"
+msgstr ""
 
 #: prefs.js
 msgid "Icon"

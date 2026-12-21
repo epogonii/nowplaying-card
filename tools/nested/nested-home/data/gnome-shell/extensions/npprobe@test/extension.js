@@ -221,6 +221,14 @@ export default class ProbeQs extends Extension {
         this._at(18, () => log(`PROBE LAYOUT full compact=${cards().map(c => c._compact).join(',')} ` +
             `(expect false,false,false) times=${cards().map(c => c._times.visible).join(',')} ` +
             `stackH=${model()?.stack.get_height()}`));
+        this._at(18.3, () => {
+            stateObj()?._settings.set_boolean('card-icon', false);
+            log(`PROBE CARDICON off eq=${cards().map(c => c._equalizer.visible).join(',')} ` +
+                '(expect all false)');
+            stateObj()?._settings.set_boolean('card-icon', true);
+            log(`PROBE CARDICON on eq=${cards().map(c => c._equalizer.visible).join(',')} ` +
+                '(expect all true)');
+        });
         this._at(19, () => stateObj()?._settings.set_string('card-layout', 'auto'));
         this._at(20, () => log(`PROBE LAYOUT auto compact=${cards().map(c => c._compact).join(',')} ` +
             `(expect one expanded, rest compact) stackH=${model()?.stack.get_height()}`));

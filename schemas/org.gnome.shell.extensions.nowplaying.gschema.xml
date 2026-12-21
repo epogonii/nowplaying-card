@@ -226,6 +226,11 @@
       <summary>Scroll text that does not fit</summary>
       <description>Move a long title sideways instead of cutting it off.</description>
     </key>
+    <key name="card-icon" type="b">
+      <default>true</default>
+      <summary>Show the icon on the card</summary>
+      <description>The equalizer beside the title of a full card.</description>
+    </key>
     <key name="panel-scroll" enum="org.gnome.shell.extensions.nowplaying.panel-scroll">
       <default>'track'</default>
       <summary>Scrolling over the panel button</summary>

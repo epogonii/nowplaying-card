@@ -300,6 +300,12 @@ export default class NowPlayingPreferences extends ExtensionPreferences {
         });
         card.add(scrollTextRow);
 
+        const cardIconRow = new Adw.SwitchRow({
+            title: _('Icon on the card'),
+            subtitle: _('The equalizer beside the title'),
+        });
+        card.add(cardIconRow);
+
         const icon = new Adw.PreferencesGroup({
             title: _('Icon'),
             description: _('The equalizer, both in the top bar and on the card.'),
@@ -487,6 +493,7 @@ export default class NowPlayingPreferences extends ExtensionPreferences {
         settings.bind('show-volume', volumeRow, 'active', Gio.SettingsBindFlags.DEFAULT);
         settings.bind('show-loop-shuffle', loopRow, 'active', Gio.SettingsBindFlags.DEFAULT);
         settings.bind('scroll-text', scrollTextRow, 'active', Gio.SettingsBindFlags.DEFAULT);
+        settings.bind('card-icon', cardIconRow, 'active', Gio.SettingsBindFlags.DEFAULT);
         settings.bind('sort-playing-first', sortRow, 'active', Gio.SettingsBindFlags.DEFAULT);
         settings.bind('equalizer-accent', accentRow, 'active', Gio.SettingsBindFlags.DEFAULT);
         settings.bind('animate-icon', animateRow, 'active', Gio.SettingsBindFlags.DEFAULT);

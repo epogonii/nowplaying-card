@@ -198,6 +198,7 @@ Four pages, in the order the window shows them.
 | Show the volume slider | For players that carry a volume of their own |
 | Show shuffle and repeat | For players that support them |
 | Scroll long text | Move a title sideways instead of cutting it off |
+| Icon on the card | The equalizer beside the title of a full card |
 | Icon style | Square ends, rounded ends, or cycling colours |
 | Accent colour | The bars in the system accent colour, GNOME 47 or later; cycling colours keep their own |
 | Animate the icon | Move the equalizer bars during playback |

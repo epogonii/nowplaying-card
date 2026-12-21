@@ -189,6 +189,7 @@ const DEFAULTS = {
     'show-loop-shuffle': false,
     'sort-playing-first': true,
     'scroll-text': true,
+    'card-icon': true,
     'panel-scroll': 'track',
     'panel-scroll-reverse': false,
     'volume-step': 5,
@@ -1695,6 +1696,7 @@ const CARD_OPTIONS = {
     showLoopShuffle: DEFAULTS['show-loop-shuffle'],
     sortPlayingFirst: DEFAULTS['sort-playing-first'],
     scrollText: DEFAULTS['scroll-text'],
+    cardIcon: DEFAULTS['card-icon'],
     animate: DEFAULTS['animate-icon'],
     frameRate: DEFAULTS['frame-rate'],
     equalizerStyle: DEFAULTS['equalizer-style'],
@@ -2049,7 +2051,7 @@ const MediaCard = GObject.registerClass({
         this._subtitle.scroll = options.scrollText;
 
         // No room for columns here, so these bars follow the sound instead.
-        this._equalizer.visible = !compact;
+        this._equalizer.visible = !compact && options.cardIcon;
         this._equalizer.animate = options.animate;
         this._equalizer.frameRate = options.frameRate;
         this._equalizer.iconStyle = options.equalizerStyle;
@@ -3673,6 +3675,7 @@ class MediaModel {
             showLoopShuffle: readSetting(this._settings, 'show-loop-shuffle'),
             sortPlayingFirst: readSetting(this._settings, 'sort-playing-first'),
             scrollText: readSetting(this._settings, 'scroll-text'),
+            cardIcon: readSetting(this._settings, 'card-icon'),
             animate: readSetting(this._settings, 'animate-icon'),
             frameRate: readSetting(this._settings, 'frame-rate'),
             equalizerStyle: readSetting(this._settings, 'equalizer-style'),
@@ -4230,6 +4233,7 @@ export default class NowPlayingExtension extends Extension {
             'changed::show-loop-shuffle', () => this._host?._model.sync(),
             'changed::sort-playing-first', () => this._host?._model.sync(),
             'changed::scroll-text', () => this._host?._model.sync(),
+            'changed::card-icon', () => this._host?._model.sync(),
             'changed::panel-text', () => this._host?._model.sync(),
             'changed::panel-text-width', () => this._host?._model.sync(),
             'changed::panel-controls', () => this._host?._model.sync(),
