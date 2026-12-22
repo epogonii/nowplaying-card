@@ -1,4 +1,4 @@
-// MPRIS stub. argv: suffix entry(|none) identity skip(yes|no) trackid(yes|no)
+// MPRIS stub. argv: suffix entry(|none) identity skip(yes|no|next) trackid(yes|no)
 //                   title artUrl(|none) window(yes|no) extras(yes|no) pause(yes|no)
 //                   [seconds:artUrl,...]
 imports.gi.versions.Gtk = '4.0';
@@ -45,7 +45,6 @@ const PLAYER_IFACE = `
   </interface>
 </node>`;
 
-const skip = canSkip === 'yes';
 const meta = {
   'mpris:length': new GLib.Variant('x', 210000000),
   'xesam:title': new GLib.Variant('s', title),
@@ -104,7 +103,7 @@ const player = {
     startSwitches();
     return metadata;
   },
-  CanGoNext: skip, CanGoPrevious: skip, CanPlay: true, CanPause: true,
+  CanGoNext: canSkip !== 'no', CanGoPrevious: canSkip === 'yes', CanPlay: true, CanPause: true,
   CanSeek: true, CanControl: true,
   Play(){}, Pause(){}, PlayPause(){ print(`stub-${suffix}: PlayPause`); },
   Next(){ print(`stub-${suffix}: Next`); }, Previous(){ print(`stub-${suffix}: Previous`); }, Stop(){},

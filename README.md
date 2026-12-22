@@ -102,8 +102,8 @@ Preferences:
   id, a relative `Seek` otherwise
 - Volume slider for players that carry a volume of their own
 - Shuffle and repeat where the player supports them
-- Skip buttons greyed out on the card and in the panel when the player says it
-  cannot skip, so play keeps its place
+- Skip buttons only when the player says it can skip; play stays in the middle
+  of a full card either way
 - A file with no tags is named after itself, so a local track is not left
   carrying the player's own name on both lines
 - Transport, track text, wheel and middle click in the panel itself, so a track

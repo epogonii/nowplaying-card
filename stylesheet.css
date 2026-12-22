@@ -287,10 +287,6 @@
     background-color: rgba(127, 127, 127, 0.25); /* np-var: hover */
 }
 
-.np-panel-control:insensitive {
-    color: rgba(255, 255, 255, 0.4); /* np-var: faint */
-}
-
 .np-panel-label {
     padding-right: 2px;
 }

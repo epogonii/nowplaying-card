@@ -1624,18 +1624,6 @@ function animatePress(button, nudge) {
     });
 }
 
-// A skip button the player cannot use stays in its place, greyed out. By hand
-// rather than with reactive = false, which would let the click through to what
-// is behind it: the card would fold or open the row, the panel button would
-// open its menu.
-function setSensitive(button, sensitive) {
-    button.can_focus = sensitive;
-    if (sensitive)
-        button.remove_style_pseudo_class('insensitive');
-    else
-        button.add_style_pseudo_class('insensitive');
-}
-
 // border-radius doesn't clip children in St, so the cover art gets its corners
 // cut by a shader. GNOME 51 replaced Shell.GLSLEffect with Clutter.ShaderEffect.
 const COVER_CLIP_DECLS = 'uniform vec2 size; uniform vec4 box; uniform float radius;';
@@ -1980,7 +1968,7 @@ const MediaCard = GObject.registerClass({
             }),
         });
         button.connect('clicked', () => {
-            if (button.has_style_pseudo_class('insensitive'))
+            if (button.opacity === 0)
                 return;
             animatePress(button, nudge);
             callback();
@@ -2070,11 +2058,18 @@ const MediaCard = GObject.registerClass({
         this._playButton.child.icon_size = compact
             ? COMPACT_PLAY_ICON_SIZE : PLAY_ICON_SIZE;
 
+        // In a full card a missing button leaves its place empty, so play
+        // stays in the middle of the row.
+        this._showControl(this._prevButton, player.canGoPrevious, !compact);
+        this._showControl(this._nextButton, player.canGoNext, !compact);
+
         // Shuffle and repeat only make sense for a player that has them, and
         // the compact row has no space for them anyway.
         const toggles = !compact && options.showLoopShuffle && player.canControl;
-        this._shuffleButton.visible = toggles && player.hasShuffle;
-        this._loopButton.visible = toggles && player.hasLoop;
+        const shuffle = toggles && player.hasShuffle;
+        const loop = toggles && player.hasLoop;
+        this._showControl(this._shuffleButton, shuffle, loop);
+        this._showControl(this._loopButton, loop, shuffle);
 
         this._volumeBox.visible = !compact && options.showVolume &&
             player.hasVolume;
@@ -2091,6 +2086,13 @@ const MediaCard = GObject.registerClass({
         this._badge.visible = this._hasArtwork && !!this._badge.gicon;
         // Last, once every row above knows whether it is shown.
         this._syncCover();
+    }
+
+    _showControl(button, shown, keepPlace) {
+        button.visible = shown || keepPlace;
+        // Still reactive: a click let through to the card would fold it.
+        button.opacity = shown ? 255 : 0;
+        button.can_focus = shown;
     }
 
     get playing() {
@@ -2141,10 +2143,6 @@ const MediaCard = GObject.registerClass({
         this._playButton.child.icon_name = this.playing
             ? 'media-playback-pause-symbolic'
             : 'media-playback-start-symbolic';
-
-        // Greyed out, not hidden: a missing button pushed play off the middle.
-        setSensitive(this._prevButton, this._player.canGoPrevious);
-        setSensitive(this._nextButton, this._player.canGoNext);
 
         this._syncShuffle();
         this._syncLoop();
@@ -3853,8 +3851,6 @@ class NowPlayingButton extends PanelMenu.Button {
         });
 
         const act = () => {
-            if (button.has_style_pseudo_class('insensitive'))
-                return;
             animatePress(button, nudge);
             callback();
         };
@@ -4024,10 +4020,8 @@ class NowPlayingButton extends PanelMenu.Button {
             ? 'media-playback-pause-symbolic'
             : 'media-playback-start-symbolic';
         const all = readSetting(this._settings, 'panel-controls-shown') === 'all';
-        this._prevButton.visible = all;
-        this._nextButton.visible = all;
-        setSensitive(this._prevButton, player.canGoPrevious);
-        setSensitive(this._nextButton, player.canGoNext);
+        this._prevButton.visible = all && player.canGoPrevious;
+        this._nextButton.visible = all && player.canGoNext;
     }
 
     // The spectrum's own choice of text, or null when the Panel page decides.
