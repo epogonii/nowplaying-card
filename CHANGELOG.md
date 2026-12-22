@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.24
+
+- Previous and next are hidden again while the player cannot use them, not
+  greyed out (#27). On a full card their place stays empty, so play no longer
+  slides off the middle of the row.
+- Play also stays in the middle for a player that has repeat but no shuffle,
+  such as Totem.
+
 ## 1.0.23
 
 - A card for a player that could not go back or forward left that button
